@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Quick Reference — Clinic Staff Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #EEF3F1;
+    --bg-card: #FFFFFF;
+    --ink: #1F2B29;
+    --ink-soft: #526059;
+    --sage: #3F7D6E;
+    --sage-deep: #2E5F53;
+    --green: #4C8C5B;
+    --amber: #D98E3F;
+    --coral: #C1483D;
+    --hair: #D7E1DC;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:60px;
+  }
+  a{color:inherit;}
+
+  /* Top bar */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(238,243,241,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--hair);
+    padding:14px 20px 0 20px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--ink-soft);
+    padding-bottom:12px;
+  }
+  .brand .dot{width:7px;height:7px;border-radius:50%;background:var(--sage);}
+  nav.tabs{
+    display:flex; gap:4px;
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+  nav.tabs::-webkit-scrollbar{display:none;}
+  nav.tabs a{
+    flex:0 0 auto;
+    text-decoration:none;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px; font-weight:700; letter-spacing:0.02em;
+    color:var(--ink-soft);
+    padding:9px 14px;
+    border-bottom:2px solid transparent;
+    white-space:nowrap;
+  }
+  nav.tabs a.g{border-color:transparent;}
+  nav.tabs a:hover{color:var(--ink);}
+  nav.tabs a[data-signal="green"]:hover{border-color:var(--green);}
+  nav.tabs a[data-signal="amber"]:hover{border-color:var(--amber);}
+  nav.tabs a[data-signal="coral"]:hover{border-color:var(--coral);}
+
+  /* Hero */
+  .hero{
+    padding:38px 22px 30px 22px;
+  }
+  .hero .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--sage-deep); font-weight:700;
+    margin-bottom:10px;
+  }
+  .hero h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(28px,7vw,40px);
+    line-height:1.08;
+    margin:0 0 14px 0;
+    letter-spacing:-0.01em;
+  }
+  .hero h1 em{font-style:italic; color:var(--sage);}
+  .hero p{
+    color:var(--ink-soft);
+    font-size:15.5px;
+    line-height:1.55;
+    max-width:46ch;
+    margin:0;
+  }
+  .signal-legend{
+    display:flex; gap:16px; margin-top:22px; flex-wrap:wrap;
+  }
+  .signal-legend span{
+    display:flex; align-items:center; gap:7px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px; font-weight:500; color:var(--ink-soft);
+  }
+  .chip{width:9px;height:9px;border-radius:50%;display:inline-block;}
+  .chip.green{background:var(--green);}
+  .chip.amber{background:var(--amber);}
+  .chip.coral{background:var(--coral);}
+
+  /* Sections */
+  section.card{
+    margin:18px 16px;
+    background:var(--bg-card);
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 1px 2px rgba(31,43,41,0.04);
+    border:1px solid var(--hair);
+    scroll-margin-top:96px;
+  }
+  .rail{
+    display:flex;
+  }
+  .rail-bar{
+    width:6px; flex:0 0 6px;
+  }
+  .rail-bar.green{background:var(--green);}
+  .rail-bar.amber{background:var(--amber);}
+  .rail-bar.coral{background:var(--coral);}
+  .rail-content{
+    padding:26px 22px 28px 20px;
+    flex:1;
+    min-width:0;
+  }
+  .kicker{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
+    display:flex; align-items:center; gap:8px;
+    margin-bottom:8px;
+  }
+  .kicker.green{color:var(--green);}
+  .kicker.amber{color:var(--amber);}
+  .kicker.coral{color:var(--coral);}
+  h2{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:24px;
+    margin:0 0 6px 0;
+    letter-spacing:-0.01em;
+  }
+  .sub{color:var(--ink-soft); font-size:14.5px; margin:0 0 20px 0; line-height:1.5;}
+
+  ol.steps{
+    list-style:none; margin:0; padding:0;
+    display:flex; flex-direction:column; gap:12px;
+  }
+  ol.steps li{
+    display:flex; gap:12px; align-items:flex-start;
+    font-size:15px; line-height:1.5;
+  }
+  ol.steps .num{
+    flex:0 0 24px; height:24px;
+    border-radius:50%;
+    background:var(--sage);
+    color:#fff;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px; font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+    margin-top:1px;
+  }
+
+  .rule-grid{
+    display:flex; flex-direction:column; gap:11px;
+  }
+  .rule{
+    display:flex; gap:11px; align-items:flex-start;
+    font-size:15px; line-height:1.5;
+  }
+  .rule .mark{
+    flex:0 0 20px; font-size:15px; margin-top:1px; color:var(--sage);
+  }
+  .rule b{font-weight:600;}
+
+  .meter{
+    display:flex; gap:5px; margin:20px 0 6px 0;
+  }
+  .meter div{height:8px; flex:1; border-radius:4px; background:var(--hair);}
+  .meter-labels{
+    display:flex; justify-content:space-between;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px; color:var(--ink-soft); letter-spacing:0.04em;
+    margin-bottom:22px;
+  }
+  .meter.weak div:nth-child(1){background:var(--coral);}
+  .meter.medium div:nth-child(1),.meter.medium div:nth-child(2){background:var(--amber);}
+  .meter.strong div{background:var(--green);}
+
+  .flag-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px;}
+  .flag-list li{
+    display:flex; gap:11px; align-items:flex-start;
+    font-size:15px; line-height:1.5;
+    padding:12px 14px;
+    background:#FBF3F1;
+    border-radius:10px;
+    border:1px solid #F0DAD6;
+  }
+  .flag-list .mark{color:var(--coral); font-weight:700; flex:0 0 auto;}
+
+  .action-box{
+    margin-top:20px;
+    background:#F1F8F3;
+    border:1px solid #D9EBDD;
+    border-radius:10px;
+    padding:16px 16px;
+  }
+  .action-box .kicker{margin-bottom:6px;}
+  .action-box p{margin:0; font-size:14.5px; line-height:1.55; color:var(--ink);}
+
+  .callout{
+    margin:18px 16px 0 16px;
+    text-align:center;
+    padding:20px 16px 4px 16px;
+  }
+  .callout p{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px; color:var(--ink-soft); letter-spacing:0.03em;
+  }
+  .callout .phone{color:var(--sage-deep); font-weight:700;}
+
+  footer{
+    text-align:center;
+    padding:30px 20px 10px 20px;
+    color:var(--ink-soft);
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.04em;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand"><span class="dot"></span> Clinic IT · Staff Quick Reference</div>
+  <nav class="tabs">
+    <a href="#reset" data-signal="green">01 · Reset Password</a>
+    <a href="#strong" data-signal="amber">02 · Strong Passwords</a>
+    <a href="#phishing" data-signal="coral">03 · Spot Phishing</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">You've got this</div>
+  <h1>Handle the small stuff <em>yourself</em> — no ticket needed.</h1>
+  <p>Three things you can do in under two minutes each: reset your own password, build one that actually holds up, and catch a phishing email before it catches you.</p>
+  <div class="signal-legend">
+    <span><i class="chip green"></i> Safe to do yourself</span>
+    <span><i class="chip amber"></i> Takes a little care</span>
+    <span><i class="chip coral"></i> Stop &amp; think first</span>
+  </div>
+</div>
+
+<section class="card" id="reset">
+  <div class="rail">
+    <div class="rail-bar green"></div>
+    <div class="rail-content">
+      <div class="kicker green">● Green · self-serve</div>
+      <h2>Reset your password</h2>
+      <p class="sub">Locked out or forgot it? You don't need to wait on IT — do this from the login screen.</p>
+      <ol class="steps">
+        <li><span class="num">1</span> On the login screen, click <b>"Forgot password."</b></li>
+        <li><span class="num">2</span> Enter your work email address and submit.</li>
+        <li><span class="num">3</span> Check that inbox for a reset link — it usually lands within a minute.</li>
+        <li><span class="num">4</span> Create a new password using the strong-password rules below.</li>
+        <li><span class="num">5</span> Log back in with your new password. You're done.</li>
+      </ol>
+      <div class="action-box">
+        <div class="kicker green">Still stuck?</div>
+        <p>No reset email after 5 minutes, or the link says expired? That's when it's worth a quick call to IT — not before.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="strong">
+  <div class="rail">
+    <div class="rail-bar amber"></div>
+    <div class="rail-content">
+      <div class="kicker amber">● Amber · takes a little care</div>
+      <h2>Build a strong password</h2>
+      <p class="sub">A strong password protects patient data. It also just needs to be a little longer and a little weirder than what you'd normally pick.</p>
+
+      <div class="meter weak"><div></div><div></div><div></div><div></div></div>
+      <div class="meter-labels"><span>weak</span><span>medium</span><span>strong</span><span>&nbsp;</span></div>
+
+      <div class="rule-grid">
+        <div class="rule"><span class="mark">✓</span> <span><b>12 characters minimum</b> — longer beats complicated.</span></div>
+        <div class="rule"><span class="mark">✓</span> <span><b>Mix it up:</b> upper case, lower case, a number, a symbol.</span></div>
+        <div class="rule"><span class="mark">✓</span> <span><b>Try a passphrase</b> — three random words are easy to remember and hard to crack, e.g. one you make up yourself.</span></div>
+        <div class="rule"><span class="mark">✓</span> <span><b>Never reuse</b> a password from another account or site.</span></div>
+        <div class="rule"><span class="mark">✓</span> <span><b>Skip personal info</b> — no names, birthdays, or pet names.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="phishing">
+  <div class="rail">
+    <div class="rail-bar coral"></div>
+    <div class="rail-content">
+      <div class="kicker coral">● Red · stop and think</div>
+      <h2>Spot a phishing email</h2>
+      <p class="sub">Phishing emails are designed to make you act fast. Slowing down for ten seconds is the whole defense.</p>
+
+      <ul class="flag-list">
+        <li><span class="mark">!</span> <span>Urgent or threatening language — "act now," "account will be closed"</span></li>
+        <li><span class="mark">!</span> <span>Sender's email address doesn't quite match who it claims to be</span></li>
+        <li><span class="mark">!</span> <span>An unexpected attachment or link you weren't expecting</span></li>
+        <li><span class="mark">!</span> <span>Asks for your password, login, or other personal info</span></li>
+        <li><span class="mark">!</span> <span>Off spelling, grammar, or a greeting that isn't your name</span></li>
+      </ul>
+
+      <div class="action-box">
+        <div class="kicker green">If you spot one</div>
+        <p>Don't click. Don't reply. Don't download the attachment. Report it to IT and delete it — that's it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="callout">
+  <p>Still need a hand? Call IT at <span class="phone">ext. ____</span></p>
+</div>
+
+<footer>Clinic IT Basics · Keep this page bookmarked</footer>
+
+</body>
+</html>
