@@ -6,337 +6,296 @@
 <title>IT Quick Reference — Clinic Staff Guide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg: #EEF3F1;
-    --bg-card: #FFFFFF;
+    --bg: #F4F6F5;
+    --card: #FFFFFF;
     --ink: #1F2B29;
-    --ink-soft: #526059;
+    --ink-soft: #5A655F;
     --sage: #3F7D6E;
-    --sage-deep: #2E5F53;
     --green: #4C8C5B;
     --amber: #D98E3F;
     --coral: #C1483D;
-    --hair: #D7E1DC;
+    --hair: #E1E7E4;
   }
   *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
   body{
     margin:0;
     background:var(--bg);
     color:var(--ink);
     font-family:'Inter',system-ui,sans-serif;
-    -webkit-font-smoothing:antialiased;
-    padding-bottom:60px;
+    padding-bottom:40px;
   }
-  a{color:inherit;}
 
-  /* Top bar */
   header{
-    position:sticky; top:0; z-index:50;
-    background:rgba(238,243,241,0.92);
-    backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--hair);
-    padding:14px 20px 0 20px;
+    text-align:center;
+    padding:32px 20px 20px 20px;
   }
-  .brand{
-    display:flex; align-items:center; gap:10px;
-    font-family:'JetBrains Mono',monospace;
-    font-size:11px; letter-spacing:0.12em; text-transform:uppercase;
-    color:var(--ink-soft);
-    padding-bottom:12px;
-  }
-  .brand .dot{width:7px;height:7px;border-radius:50%;background:var(--sage);}
-  nav.tabs{
-    display:flex; gap:4px;
-    overflow-x:auto;
-    scrollbar-width:none;
-  }
-  nav.tabs::-webkit-scrollbar{display:none;}
-  nav.tabs a{
-    flex:0 0 auto;
-    text-decoration:none;
-    font-family:'JetBrains Mono',monospace;
-    font-size:12px; font-weight:700; letter-spacing:0.02em;
-    color:var(--ink-soft);
-    padding:9px 14px;
-    border-bottom:2px solid transparent;
-    white-space:nowrap;
-  }
-  nav.tabs a.g{border-color:transparent;}
-  nav.tabs a:hover{color:var(--ink);}
-  nav.tabs a[data-signal="green"]:hover{border-color:var(--green);}
-  nav.tabs a[data-signal="amber"]:hover{border-color:var(--amber);}
-  nav.tabs a[data-signal="coral"]:hover{border-color:var(--coral);}
-
-  /* Hero */
-  .hero{
-    padding:38px 22px 30px 22px;
-  }
-  .hero .eyebrow{
-    font-family:'JetBrains Mono',monospace;
-    font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
-    color:var(--sage-deep); font-weight:700;
-    margin-bottom:10px;
-  }
-  .hero h1{
-    font-family:'Fraunces',serif;
-    font-weight:600;
-    font-size:clamp(28px,7vw,40px);
-    line-height:1.08;
-    margin:0 0 14px 0;
-    letter-spacing:-0.01em;
-  }
-  .hero h1 em{font-style:italic; color:var(--sage);}
-  .hero p{
-    color:var(--ink-soft);
-    font-size:15.5px;
-    line-height:1.55;
-    max-width:46ch;
-    margin:0;
-  }
-  .signal-legend{
-    display:flex; gap:16px; margin-top:22px; flex-wrap:wrap;
-  }
-  .signal-legend span{
-    display:flex; align-items:center; gap:7px;
-    font-family:'JetBrains Mono',monospace;
-    font-size:11.5px; font-weight:500; color:var(--ink-soft);
-  }
-  .chip{width:9px;height:9px;border-radius:50%;display:inline-block;}
-  .chip.green{background:var(--green);}
-  .chip.amber{background:var(--amber);}
-  .chip.coral{background:var(--coral);}
-
-  /* Sections */
-  section.card{
-    margin:18px 16px;
-    background:var(--bg-card);
-    border-radius:14px;
-    overflow:hidden;
-    box-shadow:0 1px 2px rgba(31,43,41,0.04);
-    border:1px solid var(--hair);
-    scroll-margin-top:96px;
-  }
-  .rail{
-    display:flex;
-  }
-  .rail-bar{
-    width:6px; flex:0 0 6px;
-  }
-  .rail-bar.green{background:var(--green);}
-  .rail-bar.amber{background:var(--amber);}
-  .rail-bar.coral{background:var(--coral);}
-  .rail-content{
-    padding:26px 22px 28px 20px;
-    flex:1;
-    min-width:0;
-  }
-  .kicker{
-    font-family:'JetBrains Mono',monospace;
-    font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
-    display:flex; align-items:center; gap:8px;
-    margin-bottom:8px;
-  }
-  .kicker.green{color:var(--green);}
-  .kicker.amber{color:var(--amber);}
-  .kicker.coral{color:var(--coral);}
-  h2{
-    font-family:'Fraunces',serif;
-    font-weight:600;
+  header h1{
     font-size:24px;
-    margin:0 0 6px 0;
-    letter-spacing:-0.01em;
+    line-height:1.25;
+    margin:0 0 10px 0;
+    max-width:20ch;
+    margin-left:auto;
+    margin-right:auto;
   }
-  .sub{color:var(--ink-soft); font-size:14.5px; margin:0 0 20px 0; line-height:1.5;}
+  header p{
+    color:var(--ink-soft);
+    font-size:15px;
+    margin:0 auto;
+    max-width:38ch;
+    line-height:1.5;
+  }
 
-  ol.steps{
-    list-style:none; margin:0; padding:0;
-    display:flex; flex-direction:column; gap:12px;
+  section{
+    max-width:520px;
+    margin:16px auto;
+    background:var(--card);
+    border:1px solid var(--hair);
+    border-radius:12px;
+    padding:24px 20px;
   }
-  ol.steps li{
-    display:flex; gap:12px; align-items:flex-start;
-    font-size:15px; line-height:1.5;
+  section h2{
+    font-size:19px;
+    margin:0 0 4px 0;
+    display:flex;
+    align-items:center;
+    gap:8px;
   }
-  ol.steps .num{
-    flex:0 0 24px; height:24px;
+  section h2 .num{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:24px; height:24px;
     border-radius:50%;
     background:var(--sage);
     color:#fff;
-    font-family:'JetBrains Mono',monospace;
-    font-size:12px; font-weight:700;
-    display:flex; align-items:center; justify-content:center;
-    margin-top:1px;
+    font-size:13px;
+    font-weight:700;
+    flex:0 0 auto;
+  }
+  section p.desc{
+    color:var(--ink-soft);
+    font-size:14.5px;
+    margin:0 0 18px 0;
+    line-height:1.5;
   }
 
-  .rule-grid{
-    display:flex; flex-direction:column; gap:11px;
+  ol.steps{
+    list-style:none;
+    margin:0; padding:0;
+    display:flex; flex-direction:column; gap:10px;
   }
-  .rule{
-    display:flex; gap:11px; align-items:flex-start;
-    font-size:15px; line-height:1.5;
+  ol.steps li{
+    display:flex; gap:10px;
+    font-size:15px;
+    line-height:1.5;
   }
-  .rule .mark{
-    flex:0 0 20px; font-size:15px; margin-top:1px; color:var(--sage);
+  ol.steps li span.n{
+    color:var(--sage);
+    font-weight:700;
+    flex:0 0 auto;
   }
-  .rule b{font-weight:600;}
 
-  .meter{
-    display:flex; gap:5px; margin:20px 0 6px 0;
+  ul.list{
+    list-style:none; margin:0; padding:0;
+    display:flex; flex-direction:column; gap:10px;
   }
-  .meter div{height:8px; flex:1; border-radius:4px; background:var(--hair);}
-  .meter-labels{
-    display:flex; justify-content:space-between;
-    font-family:'JetBrains Mono',monospace;
-    font-size:10.5px; color:var(--ink-soft); letter-spacing:0.04em;
-    margin-bottom:22px;
+  ul.list li{
+    display:flex; gap:10px;
+    font-size:15px;
+    line-height:1.5;
   }
-  .meter.weak div:nth-child(1){background:var(--coral);}
-  .meter.medium div:nth-child(1),.meter.medium div:nth-child(2){background:var(--amber);}
-  .meter.strong div{background:var(--green);}
+  ul.list li span.mark{
+    flex:0 0 auto;
+    font-weight:700;
+  }
+  ul.list.good li span.mark{color:var(--green);}
+  ul.list.bad li span.mark{color:var(--coral);}
 
-  .flag-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px;}
-  .flag-list li{
-    display:flex; gap:11px; align-items:flex-start;
-    font-size:15px; line-height:1.5;
-    padding:12px 14px;
-    background:#FBF3F1;
-    border-radius:10px;
-    border:1px solid #F0DAD6;
-  }
-  .flag-list .mark{color:var(--coral); font-weight:700; flex:0 0 auto;}
-
-  .action-box{
+  .checker{
     margin-top:20px;
+    padding-top:20px;
+    border-top:1px solid var(--hair);
+  }
+  .checker label{
+    display:block;
+    font-size:13px;
+    font-weight:600;
+    color:var(--ink-soft);
+    margin-bottom:8px;
+  }
+  .checker input{
+    width:100%;
+    padding:12px 14px;
+    font-size:16px;
+    border:1.5px solid var(--hair);
+    border-radius:8px;
+    outline:none;
+    font-family:inherit;
+  }
+  .checker input:focus{
+    border-color:var(--sage);
+  }
+  .strength-bar{
+    display:flex;
+    gap:5px;
+    margin-top:12px;
+  }
+  .strength-bar div{
+    height:7px;
+    flex:1;
+    border-radius:4px;
+    background:var(--hair);
+    transition:background 0.2s;
+  }
+  .strength-label{
+    margin-top:8px;
+    font-size:14px;
+    font-weight:700;
+    min-height:20px;
+  }
+  .strength-label.weak{color:var(--coral);}
+  .strength-label.medium{color:var(--amber);}
+  .strength-label.strong{color:var(--green);}
+
+  .box{
+    margin-top:16px;
     background:#F1F8F3;
     border:1px solid #D9EBDD;
-    border-radius:10px;
-    padding:16px 16px;
+    border-radius:8px;
+    padding:14px 15px;
+    font-size:14px;
+    line-height:1.5;
   }
-  .action-box .kicker{margin-bottom:6px;}
-  .action-box p{margin:0; font-size:14.5px; line-height:1.55; color:var(--ink);}
-
-  .callout{
-    margin:18px 16px 0 16px;
-    text-align:center;
-    padding:20px 16px 4px 16px;
-  }
-  .callout p{
-    font-family:'JetBrains Mono',monospace;
-    font-size:12px; color:var(--ink-soft); letter-spacing:0.03em;
-  }
-  .callout .phone{color:var(--sage-deep); font-weight:700;}
+  .box b{color:var(--sage);}
 
   footer{
     text-align:center;
-    padding:30px 20px 10px 20px;
+    padding:24px 20px 0 20px;
     color:var(--ink-soft);
-    font-family:'JetBrains Mono',monospace;
-    font-size:11px;
-    letter-spacing:0.04em;
-  }
-
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto;}
+    font-size:12.5px;
   }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="brand"><span class="dot"></span> Clinic IT · Staff Quick Reference</div>
-  <nav class="tabs">
-    <a href="#reset" data-signal="green">01 · Reset Password</a>
-    <a href="#strong" data-signal="amber">02 · Strong Passwords</a>
-    <a href="#phishing" data-signal="coral">03 · Spot Phishing</a>
-  </nav>
+  <h1>Handle the small stuff yourself — no ticket needed.</h1>
+  <p>Four things you can handle on your own: reset your password, make a strong one, connect to Wi-Fi, and spot a phishing email.</p>
 </header>
 
-<div class="hero">
-  <div class="eyebrow">You've got this</div>
-  <h1>Handle the small stuff <em>yourself</em> — no ticket needed.</h1>
-  <p>Three things you can do in under two minutes each: reset your own password, build one that actually holds up, and catch a phishing email before it catches you.</p>
-  <div class="signal-legend">
-    <span><i class="chip green"></i> Safe to do yourself</span>
-    <span><i class="chip amber"></i> Takes a little care</span>
-    <span><i class="chip coral"></i> Stop &amp; think first</span>
-  </div>
-</div>
+<section id="reset">
+  <h2><span class="num">1</span> Reset your password</h2>
+  <p class="desc">Locked out? Do this yourself from the login screen — no ticket needed.</p>
+  <ol class="steps">
+    <li><span class="n">1.</span> Click <b>"Forgot password"</b> on the login screen.</li>
+    <li><span class="n">2.</span> Enter your work email address.</li>
+    <li><span class="n">3.</span> Open the reset link sent to your inbox.</li>
+    <li><span class="n">4.</span> Create a new password (see the checker below).</li>
+    <li><span class="n">5.</span> Log in with your new password.</li>
+  </ol>
+  <div class="box">Still didn't receive the reset link, or tried a few times and it's still not working? <b>That's</b> when it's worth calling IT.</div>
+</section>
 
-<section class="card" id="reset">
-  <div class="rail">
-    <div class="rail-bar green"></div>
-    <div class="rail-content">
-      <div class="kicker green">● Green · self-serve</div>
-      <h2>Reset your password</h2>
-      <p class="sub">Locked out or forgot it? You don't need to wait on IT — do this from the login screen.</p>
-      <ol class="steps">
-        <li><span class="num">1</span> On the login screen, click <b>"Forgot password."</b></li>
-        <li><span class="num">2</span> Enter your work email address and submit.</li>
-        <li><span class="num">3</span> Check that inbox for a reset link — it usually lands within a minute.</li>
-        <li><span class="num">4</span> Create a new password using the strong-password rules below.</li>
-        <li><span class="num">5</span> Log back in with your new password. You're done.</li>
-      </ol>
-      <div class="action-box">
-        <div class="kicker green">Still stuck?</div>
-        <p>No reset email after 5 minutes, or the link says expired? That's when it's worth a quick call to IT — not before.</p>
-      </div>
+<section id="strong">
+  <h2><span class="num">2</span> Make a strong password</h2>
+  <p class="desc">Longer and a little unpredictable beats short and complicated.</p>
+  <ul class="list good">
+    <li><span class="mark">✓</span> At least 12 characters</li>
+    <li><span class="mark">✓</span> Mix upper case, lower case, numbers, and a symbol</li>
+    <li><span class="mark">✓</span> Try 3 random words strung together</li>
+    <li><span class="mark">✓</span> Never reuse a password from another site</li>
+    <li><span class="mark">✓</span> Never use your name or birthday — too easy to guess</li>
+  </ul>
+
+  <div class="checker">
+    <label for="pwInput">Try it — type a password below (nothing is saved or sent anywhere):</label>
+    <input type="text" id="pwInput" placeholder="Type here..." autocomplete="off">
+    <div class="strength-bar">
+      <div id="bar1"></div>
+      <div id="bar2"></div>
+      <div id="bar3"></div>
     </div>
+    <div class="strength-label" id="strengthLabel"></div>
   </div>
 </section>
 
-<section class="card" id="strong">
-  <div class="rail">
-    <div class="rail-bar amber"></div>
-    <div class="rail-content">
-      <div class="kicker amber">● Amber · takes a little care</div>
-      <h2>Build a strong password</h2>
-      <p class="sub">A strong password protects patient data. It also just needs to be a little longer and a little weirder than what you'd normally pick.</p>
-
-      <div class="meter weak"><div></div><div></div><div></div><div></div></div>
-      <div class="meter-labels"><span>weak</span><span>medium</span><span>strong</span><span>&nbsp;</span></div>
-
-      <div class="rule-grid">
-        <div class="rule"><span class="mark">✓</span> <span><b>12 characters minimum</b> — longer beats complicated.</span></div>
-        <div class="rule"><span class="mark">✓</span> <span><b>Mix it up:</b> upper case, lower case, a number, a symbol.</span></div>
-        <div class="rule"><span class="mark">✓</span> <span><b>Try a passphrase</b> — three random words are easy to remember and hard to crack, e.g. one you make up yourself.</span></div>
-        <div class="rule"><span class="mark">✓</span> <span><b>Never reuse</b> a password from another account or site.</span></div>
-        <div class="rule"><span class="mark">✓</span> <span><b>Skip personal info</b> — no names, birthdays, or pet names.</span></div>
-      </div>
-    </div>
-  </div>
+<section id="wifi">
+  <h2><span class="num">3</span> Connect to Wi-Fi</h2>
+  <p class="desc">Always join the clinic's secure network — never the open guest one.</p>
+  <ol class="steps">
+    <li><span class="n">1.</span> Open Wi-Fi settings on your device and pick the clinic's secure network.</li>
+    <li><span class="n">2.</span> Enter the Wi-Fi password (ask reception or check your welcome card).</li>
+    <li><span class="n">3.</span> Check for the "Connected, secure" lock icon before opening clinic systems.</li>
+  </ol>
 </section>
 
-<section class="card" id="phishing">
-  <div class="rail">
-    <div class="rail-bar coral"></div>
-    <div class="rail-content">
-      <div class="kicker coral">● Red · stop and think</div>
-      <h2>Spot a phishing email</h2>
-      <p class="sub">Phishing emails are designed to make you act fast. Slowing down for ten seconds is the whole defense.</p>
-
-      <ul class="flag-list">
-        <li><span class="mark">!</span> <span>Urgent or threatening language — "act now," "account will be closed"</span></li>
-        <li><span class="mark">!</span> <span>Sender's email address doesn't quite match who it claims to be</span></li>
-        <li><span class="mark">!</span> <span>An unexpected attachment or link you weren't expecting</span></li>
-        <li><span class="mark">!</span> <span>Asks for your password, login, or other personal info</span></li>
-        <li><span class="mark">!</span> <span>Off spelling, grammar, or a greeting that isn't your name</span></li>
-      </ul>
-
-      <div class="action-box">
-        <div class="kicker green">If you spot one</div>
-        <p>Don't click. Don't reply. Don't download the attachment. Report it to IT and delete it — that's it.</p>
-      </div>
-    </div>
-  </div>
+<section id="phishing">
+  <h2><span class="num">4</span> Spot a phishing email</h2>
+  <p class="desc">These emails want you to act fast. Pausing for ten seconds is the whole defense.</p>
+  <ul class="list bad">
+    <li><span class="mark">!</span> Urgent or threatening wording — "act now," "account closing"</li>
+    <li><span class="mark">!</span> Sender address doesn't match who it claims to be</li>
+    <li><span class="mark">!</span> An unexpected attachment or link</li>
+    <li><span class="mark">!</span> Asks for your password or personal info</li>
+  </ul>
+  <div class="box">Spotted one? <b>Don't click.</b> Report it to IT, then delete it.</div>
 </section>
 
-<div class="callout">
-  <p>Still need a hand? Call IT at <span class="phone">ext. ____</span></p>
-</div>
+<footer>Questions? Call IT at 9999999999</footer>
 
-<footer>Clinic IT Basics · Keep this page bookmarked</footer>
+<script>
+  const pwInput = document.getElementById('pwInput');
+  const bar1 = document.getElementById('bar1');
+  const bar2 = document.getElementById('bar2');
+  const bar3 = document.getElementById('bar3');
+  const label = document.getElementById('strengthLabel');
+
+  function checkStrength(pw){
+    if(pw.length < 8) return 'weak';
+
+    let variety = 0;
+    if(/[a-z]/.test(pw)) variety++;
+    if(/[A-Z]/.test(pw)) variety++;
+    if(/[0-9]/.test(pw)) variety++;
+    if(/[^A-Za-z0-9]/.test(pw)) variety++;
+
+    if(pw.length >= 12 && variety >= 3) return 'strong';
+    if(pw.length >= 8 && variety >= 2) return 'medium';
+    return 'weak';
+  }
+
+  pwInput.addEventListener('input', function(){
+    bar1.style.background = '#E1E7E4';
+    bar2.style.background = '#E1E7E4';
+    bar3.style.background = '#E1E7E4';
+    label.className = 'strength-label';
+    label.textContent = '';
+
+    if(pwInput.value.length === 0) return;
+
+    const result = checkStrength(pwInput.value);
+
+    if(result === 'weak'){
+      bar1.style.background = '#C1483D';
+      label.textContent = 'Weak — add more length and variety';
+      label.classList.add('weak');
+    } else if(result === 'medium'){
+      bar1.style.background = '#D98E3F';
+      bar2.style.background = '#D98E3F';
+      label.textContent = 'Medium — getting there';
+      label.classList.add('medium');
+    } else if(result === 'strong'){
+      bar1.style.background = '#4C8C5B';
+      bar2.style.background = '#4C8C5B';
+      bar3.style.background = '#4C8C5B';
+      label.textContent = 'Strong — good to go';
+      label.classList.add('strong');
+    }
+  });
+</script>
 
 </body>
 </html>
