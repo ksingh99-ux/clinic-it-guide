@@ -6,17 +6,21 @@
 <title>IT Quick Reference — Clinic Staff Guide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg: #F4F6F5;
     --card: #FFFFFF;
     --ink: #1F2B29;
-    --ink-soft: #5A655F;
-    --sage: #3F7D6E;
+    --ink-soft: #6B776F;
     --green: #4C8C5B;
+    --green-tint: #E7F1E9;
     --amber: #D98E3F;
+    --amber-tint: #FBF0E3;
+    --sage: #3F7D6E;
+    --sage-tint: #E6EEEC;
     --coral: #C1483D;
+    --coral-tint: #F8E8E6;
     --hair: #E1E7E4;
   }
   *{box-sizing:border-box;}
@@ -25,18 +29,19 @@
     background:var(--bg);
     color:var(--ink);
     font-family:'Inter',system-ui,sans-serif;
-    padding-bottom:40px;
+    padding-bottom:36px;
   }
 
   header{
     text-align:center;
-    padding:32px 20px 20px 20px;
+    padding:34px 20px 22px 20px;
   }
   header h1{
     font-size:24px;
+    font-weight:800;
     line-height:1.25;
-    margin:0 0 10px 0;
-    max-width:20ch;
+    margin:0 0 8px 0;
+    max-width:18ch;
     margin-left:auto;
     margin-right:auto;
   }
@@ -44,175 +49,257 @@
     color:var(--ink-soft);
     font-size:15px;
     margin:0 auto;
-    max-width:38ch;
     line-height:1.5;
+  }
+
+  .quicknav{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+    padding:0 16px;
+    margin-top:20px;
+  }
+  .quicknav a{
+    display:flex; flex-direction:column; align-items:center; gap:6px;
+    text-decoration:none; color:var(--ink);
+    width:70px;
+  }
+  .quicknav .qicon{
+    width:44px; height:44px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .quicknav span.label{
+    font-size:10.5px; font-weight:600; text-align:center; color:var(--ink-soft);
+    line-height:1.3;
   }
 
   section{
-    max-width:520px;
+    max-width:480px;
     margin:16px auto;
     background:var(--card);
     border:1px solid var(--hair);
-    border-radius:12px;
-    padding:24px 20px;
+    border-radius:16px;
+    padding:28px 22px 26px 22px;
+    text-align:center;
+    scroll-margin-top:20px;
   }
-  section h2{
-    font-size:19px;
-    margin:0 0 4px 0;
-    display:flex;
-    align-items:center;
-    gap:8px;
-  }
-  section h2 .num{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    width:24px; height:24px;
+
+  .topic-icon{
+    width:60px; height:60px;
     border-radius:50%;
-    background:var(--sage);
-    color:#fff;
-    font-size:13px;
-    font-weight:700;
-    flex:0 0 auto;
+    display:flex; align-items:center; justify-content:center;
+    margin:0 auto 14px auto;
   }
-  section p.desc{
+  .topic-icon svg{width:28px; height:28px;}
+
+  section h2{
+    font-size:20px;
+    font-weight:800;
+    margin:0 0 22px 0;
+  }
+
+  /* Step flow */
+  .flow{
+    display:flex; flex-direction:column;
+    text-align:left;
+    max-width:320px;
+    margin:0 auto;
+  }
+  .flow-step{
+    display:flex; align-items:center; gap:14px;
+    position:relative;
+  }
+  .flow-step .dot{
+    width:36px; height:36px; border-radius:50%;
+    flex:0 0 auto;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:15px; color:#fff;
+    z-index:1;
+  }
+  .flow-step .txt{
+    font-size:16px; font-weight:600;
+    line-height:1.3;
+  }
+  .flow-line{
+    width:2px;
+    height:22px;
+    margin-left:17px;
+  }
+
+  /* badge grid */
+  .badge-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    max-width:340px;
+    margin:0 auto;
+  }
+  .badge{
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    border-radius:12px;
+    padding:16px 8px;
+    text-align:center;
+  }
+  .badge .mark{
+    width:30px; height:30px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-weight:800; font-size:15px;
+  }
+  .badge .txt{
+    font-size:13.5px; font-weight:700;
+    line-height:1.3;
+  }
+
+  .desc-sm{
     color:var(--ink-soft);
-    font-size:14.5px;
-    margin:0 0 18px 0;
+    font-size:14px;
+    margin:-12px 0 20px 0;
     line-height:1.5;
   }
 
-  ol.steps{
-    list-style:none;
-    margin:0; padding:0;
-    display:flex; flex-direction:column; gap:10px;
-  }
-  ol.steps li{
-    display:flex; gap:10px;
-    font-size:15px;
-    line-height:1.5;
-  }
-  ol.steps li span.n{
-    color:var(--sage);
-    font-weight:700;
-    flex:0 0 auto;
-  }
-
-  ul.list{
-    list-style:none; margin:0; padding:0;
-    display:flex; flex-direction:column; gap:10px;
-  }
-  ul.list li{
-    display:flex; gap:10px;
-    font-size:15px;
-    line-height:1.5;
-  }
-  ul.list li span.mark{
-    flex:0 0 auto;
-    font-weight:700;
-  }
-  ul.list.good li span.mark{color:var(--green);}
-  ul.list.bad li span.mark{color:var(--coral);}
-
+  /* checker */
   .checker{
-    margin-top:20px;
+    margin-top:24px;
     padding-top:20px;
     border-top:1px solid var(--hair);
+    text-align:left;
   }
   .checker label{
     display:block;
-    font-size:13px;
+    font-size:13.5px;
     font-weight:600;
     color:var(--ink-soft);
     margin-bottom:8px;
   }
   .checker input{
     width:100%;
-    padding:12px 14px;
-    font-size:16px;
+    padding:13px 14px;
+    font-size:17px;
     border:1.5px solid var(--hair);
     border-radius:8px;
     outline:none;
     font-family:inherit;
   }
-  .checker input:focus{
-    border-color:var(--sage);
-  }
-  .strength-bar{
-    display:flex;
-    gap:5px;
-    margin-top:12px;
-  }
-  .strength-bar div{
-    height:7px;
-    flex:1;
-    border-radius:4px;
-    background:var(--hair);
-    transition:background 0.2s;
-  }
-  .strength-label{
-    margin-top:8px;
-    font-size:14px;
-    font-weight:700;
-    min-height:20px;
-  }
+  .checker input:focus{ border-color:var(--amber); }
+  .strength-bar{ display:flex; gap:5px; margin-top:12px; }
+  .strength-bar div{ height:8px; flex:1; border-radius:4px; background:var(--hair); transition:background 0.2s; }
+  .strength-label{ margin-top:8px; font-size:15px; font-weight:800; min-height:22px; }
   .strength-label.weak{color:var(--coral);}
   .strength-label.medium{color:var(--amber);}
   .strength-label.strong{color:var(--green);}
 
-  .box{
-    margin-top:16px;
-    background:#F1F8F3;
-    border:1px solid #D9EBDD;
-    border-radius:8px;
-    padding:14px 15px;
-    font-size:14px;
+  .callout{
+    margin-top:20px;
+    border-radius:10px;
+    padding:14px 16px;
+    font-size:14.5px;
+    font-weight:600;
     line-height:1.5;
   }
-  .box b{color:var(--sage);}
 
   footer{
     text-align:center;
-    padding:24px 20px 0 20px;
+    padding:22px 20px 0 20px;
     color:var(--ink-soft);
-    font-size:12.5px;
+    font-size:13px;
+    font-weight:600;
   }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>Handle the small stuff yourself — no ticket needed.</h1>
-  <p>Four things you can handle on your own: reset your password, make a strong one, connect to Wi-Fi, and spot a phishing email.</p>
+  <h1>Handle the small stuff yourself</h1>
+  <p>No ticket needed — just follow the pictures.</p>
+
+  <div class="quicknav">
+    <a href="#reset">
+      <div class="qicon" style="background:var(--green-tint)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#4C8C5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.13-3.36L23 10"/><path d="M20.49 15a9 9 0 01-14.13 3.36L1 14"/></svg>
+      </div>
+      <span class="label">Reset Password</span>
+    </a>
+    <a href="#strong">
+      <div class="qicon" style="background:var(--amber-tint)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#D98E3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+      </div>
+      <span class="label">Strong Password</span>
+    </a>
+    <a href="#wifi">
+      <div class="qicon" style="background:var(--sage-tint)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#3F7D6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M2 8.5a16 16 0 0120 0"/><path d="M5.5 12.5a11 11 0 0113 0"/><path d="M9 16.5a5.5 5.5 0 016 0"/><circle cx="12" cy="20" r="1" fill="#3F7D6E" stroke="none"/></svg>
+      </div>
+      <span class="label">Wi-Fi</span>
+    </a>
+    <a href="#phishing">
+      <div class="qicon" style="background:var(--coral-tint)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#C1483D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M12 3l9 16H3z"/><path d="M12 10v4"/><circle cx="12" cy="17" r="0.6" fill="#C1483D" stroke="none"/></svg>
+      </div>
+      <span class="label">Phishing</span>
+    </a>
+  </div>
 </header>
 
 <section id="reset">
-  <h2><span class="num">1</span> Reset your password</h2>
-  <p class="desc">Locked out? Do this yourself from the login screen — no ticket needed.</p>
-  <ol class="steps">
-    <li><span class="n">1.</span> Click <b>"Forgot password"</b> on the login screen.</li>
-    <li><span class="n">2.</span> Enter your work email address.</li>
-    <li><span class="n">3.</span> Open the reset link sent to your inbox.</li>
-    <li><span class="n">4.</span> Create a new password (see the checker below).</li>
-    <li><span class="n">5.</span> Log in with your new password.</li>
-  </ol>
-  <div class="box">Still didn't receive the reset link, or tried a few times and it's still not working? <b>That's</b> when it's worth calling IT.</div>
+  <div class="topic-icon" style="background:var(--green-tint)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#4C8C5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.13-3.36L23 10"/><path d="M20.49 15a9 9 0 01-14.13 3.36L1 14"/></svg>
+  </div>
+  <h2>Reset Your Password</h2>
+
+  <div class="flow">
+    <div class="flow-step">
+      <div class="dot" style="background:var(--green)">1</div>
+      <div class="txt">Tap "Forgot password"</div>
+    </div>
+    <div class="flow-line" style="background:var(--hair)"></div>
+    <div class="flow-step">
+      <div class="dot" style="background:var(--green)">2</div>
+      <div class="txt">Check your email</div>
+    </div>
+    <div class="flow-line" style="background:var(--hair)"></div>
+    <div class="flow-step">
+      <div class="dot" style="background:var(--green)">3</div>
+      <div class="txt">Click the link</div>
+    </div>
+    <div class="flow-line" style="background:var(--hair)"></div>
+    <div class="flow-step">
+      <div class="dot" style="background:var(--green)">4</div>
+      <div class="txt">Type a new password</div>
+    </div>
+  </div>
+
+  <div class="callout" style="background:var(--green-tint); color:#2E5F3E;">Still stuck after that? Call IT.</div>
 </section>
 
 <section id="strong">
-  <h2><span class="num">2</span> Make a strong password</h2>
-  <p class="desc">Longer and a little unpredictable beats short and complicated.</p>
-  <ul class="list good">
-    <li><span class="mark">✓</span> At least 12 characters</li>
-    <li><span class="mark">✓</span> Mix upper case, lower case, numbers, and a symbol</li>
-    <li><span class="mark">✓</span> Try 3 random words strung together</li>
-    <li><span class="mark">✓</span> Never reuse a password from another site</li>
-    <li><span class="mark">✓</span> Never use your name or birthday — too easy to guess</li>
-  </ul>
+  <div class="topic-icon" style="background:var(--amber-tint)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#D98E3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+  </div>
+  <h2>Make It Strong</h2>
+
+  <div class="badge-grid">
+    <div class="badge" style="background:var(--amber-tint)">
+      <div class="mark" style="background:var(--amber)">✓</div>
+      <div class="txt">12+ characters</div>
+    </div>
+    <div class="badge" style="background:var(--amber-tint)">
+      <div class="mark" style="background:var(--amber)">✓</div>
+      <div class="txt">Mix letters, numbers, symbols</div>
+    </div>
+    <div class="badge" style="background:var(--amber-tint)">
+      <div class="mark" style="background:var(--amber)">✓</div>
+      <div class="txt">Different for every site</div>
+    </div>
+    <div class="badge" style="background:var(--amber-tint)">
+      <div class="mark" style="background:var(--amber)">✓</div>
+      <div class="txt">Not your name or birthday</div>
+    </div>
+  </div>
 
   <div class="checker">
-    <label for="pwInput">Try it — type a password below (nothing is saved or sent anywhere):</label>
-    <input type="text" id="pwInput" placeholder="Type here..." autocomplete="off">
+    <label>Try one — nothing is saved:</label>
+    <input type="text" id="pwInput" placeholder="Type a password here..." autocomplete="off">
     <div class="strength-bar">
       <div id="bar1"></div>
       <div id="bar2"></div>
@@ -223,25 +310,57 @@
 </section>
 
 <section id="wifi">
-  <h2><span class="num">3</span> Connect to Wi-Fi</h2>
-  <p class="desc">Always join the clinic's secure network — never the open guest one.</p>
-  <ol class="steps">
-    <li><span class="n">1.</span> Open Wi-Fi settings on your device and pick the clinic's secure network.</li>
-    <li><span class="n">2.</span> Enter the Wi-Fi password (ask reception or check your welcome card).</li>
-    <li><span class="n">3.</span> Check for the "Connected, secure" lock icon before opening clinic systems.</li>
-  </ol>
+  <div class="topic-icon" style="background:var(--sage-tint)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#3F7D6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5a16 16 0 0120 0"/><path d="M5.5 12.5a11 11 0 0113 0"/><path d="M9 16.5a5.5 5.5 0 016 0"/><circle cx="12" cy="20" r="1" fill="#3F7D6E" stroke="none"/></svg>
+  </div>
+  <h2>Connect to Wi-Fi</h2>
+  <p class="desc-sm">Always the clinic network — never guest.</p>
+
+  <div class="flow">
+    <div class="flow-step">
+      <div class="dot" style="background:var(--sage)">1</div>
+      <div class="txt">Open Wi-Fi settings</div>
+    </div>
+    <div class="flow-line" style="background:var(--hair)"></div>
+    <div class="flow-step">
+      <div class="dot" style="background:var(--sage)">2</div>
+      <div class="txt">Tap the clinic's network</div>
+    </div>
+    <div class="flow-line" style="background:var(--hair)"></div>
+    <div class="flow-step">
+      <div class="dot" style="background:var(--sage)">3</div>
+      <div class="txt">Enter the Wi-Fi password</div>
+    </div>
+  </div>
 </section>
 
 <section id="phishing">
-  <h2><span class="num">4</span> Spot a phishing email</h2>
-  <p class="desc">These emails want you to act fast. Pausing for ten seconds is the whole defense.</p>
-  <ul class="list bad">
-    <li><span class="mark">!</span> Urgent or threatening wording — "act now," "account closing"</li>
-    <li><span class="mark">!</span> Sender address doesn't match who it claims to be</li>
-    <li><span class="mark">!</span> An unexpected attachment or link</li>
-    <li><span class="mark">!</span> Asks for your password or personal info</li>
-  </ul>
-  <div class="box">Spotted one? <b>Don't click.</b> Report it to IT, then delete it.</div>
+  <div class="topic-icon" style="background:var(--coral-tint)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#C1483D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 10v4"/><circle cx="12" cy="17" r="0.6" fill="#C1483D" stroke="none"/></svg>
+  </div>
+  <h2>Spot Phishing</h2>
+  <p class="desc-sm">A fake email trying to trick you. Slow down.</p>
+
+  <div class="badge-grid">
+    <div class="badge" style="background:var(--coral-tint)">
+      <div class="mark" style="background:var(--coral)">!</div>
+      <div class="txt">Feels urgent or scary</div>
+    </div>
+    <div class="badge" style="background:var(--coral-tint)">
+      <div class="mark" style="background:var(--coral)">!</div>
+      <div class="txt">Sender looks off</div>
+    </div>
+    <div class="badge" style="background:var(--coral-tint)">
+      <div class="mark" style="background:var(--coral)">!</div>
+      <div class="txt">Odd link or file</div>
+    </div>
+    <div class="badge" style="background:var(--coral-tint)">
+      <div class="mark" style="background:var(--coral)">!</div>
+      <div class="txt">Asks for password</div>
+    </div>
+  </div>
+
+  <div class="callout" style="background:var(--coral-tint); color:#8C3229;">Don't click. Tell IT, then delete it.</div>
 </section>
 
 <footer>Questions? Call IT at 9999999999</footer>
@@ -255,13 +374,11 @@
 
   function checkStrength(pw){
     if(pw.length < 8) return 'weak';
-
     let variety = 0;
     if(/[a-z]/.test(pw)) variety++;
     if(/[A-Z]/.test(pw)) variety++;
     if(/[0-9]/.test(pw)) variety++;
     if(/[^A-Za-z0-9]/.test(pw)) variety++;
-
     if(pw.length >= 12 && variety >= 3) return 'strong';
     if(pw.length >= 8 && variety >= 2) return 'medium';
     return 'weak';
@@ -273,25 +390,22 @@
     bar3.style.background = '#E1E7E4';
     label.className = 'strength-label';
     label.textContent = '';
-
     if(pwInput.value.length === 0) return;
-
     const result = checkStrength(pwInput.value);
-
     if(result === 'weak'){
       bar1.style.background = '#C1483D';
-      label.textContent = 'Weak — add more length and variety';
+      label.textContent = 'Weak';
       label.classList.add('weak');
     } else if(result === 'medium'){
       bar1.style.background = '#D98E3F';
       bar2.style.background = '#D98E3F';
-      label.textContent = 'Medium — getting there';
+      label.textContent = 'Medium';
       label.classList.add('medium');
     } else if(result === 'strong'){
       bar1.style.background = '#4C8C5B';
       bar2.style.background = '#4C8C5B';
       bar3.style.background = '#4C8C5B';
-      label.textContent = 'Strong — good to go';
+      label.textContent = 'Strong!';
       label.classList.add('strong');
     }
   });
